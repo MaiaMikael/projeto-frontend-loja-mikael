@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import arrowLeft from "@/assets/icons/arrow-left.svg";
 import arrowRight from "@/assets/icons/arrow-right.svg";
 
@@ -16,6 +17,18 @@ const px = (v: number | string) => (typeof v === "number" ? v : parseFloat(v));
 export function Gallery({ images, width = 1440, height = 681, radius = "0px", showThumbs, className = "" }: GalleryProps) {
   const [index, setIndex] = useState(0);
   const last = images.length - 1;
+  const [playing, setPlaying] = useState(false);
+  const autoplay = !showThumbs && images.length > 1;
+
+  // Passa sozinha (exceto para quem prefere menos movimento).
+  useEffect(() => {
+    if (autoplay) setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, [autoplay]);
+  useEffect(() => {
+    if (!playing) return;
+    const id = setInterval(() => setIndex((i) => (i + 1) % images.length), 5000);
+    return () => clearInterval(id);
+  }, [playing, images.length, index]);
 
   return (
     <div className={className} style={{ maxWidth: px(width), width: "100%" }}>
@@ -34,8 +47,8 @@ export function Gallery({ images, width = 1440, height = 681, radius = "0px", sh
         <button
           type="button"
           aria-label="Imagem anterior"
-          disabled={index === 0}
-          onClick={() => setIndex((i) => Math.max(0, i - 1))}
+          disabled={!autoplay && index === 0}
+          onClick={() => setIndex((i) => (autoplay ? (i - 1 + images.length) % images.length : Math.max(0, i - 1)))}
           className="absolute top-1/2 left-4 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-background/60 transition hover:bg-background disabled:cursor-not-allowed disabled:opacity-30 lg:left-8"
         >
           <img src={arrowLeft} alt="" className="h-5" />
@@ -43,12 +56,22 @@ export function Gallery({ images, width = 1440, height = 681, radius = "0px", sh
         <button
           type="button"
           aria-label="Próxima imagem"
-          disabled={index === last}
-          onClick={() => setIndex((i) => Math.min(last, i + 1))}
+          disabled={!autoplay && index === last}
+          onClick={() => setIndex((i) => (autoplay ? (i + 1) % images.length : Math.min(last, i + 1)))}
           className="absolute top-1/2 right-4 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-background/60 transition hover:bg-background disabled:cursor-not-allowed disabled:opacity-30 lg:right-8"
         >
           <img src={arrowRight} alt="" className="h-5" />
         </button>
+        {autoplay && (
+          <button
+            type="button"
+            onClick={() => setPlaying((p) => !p)}
+            aria-label={playing ? "Pausar fotos" : "Passar fotos"}
+            className="absolute right-4 bottom-3 flex size-9 items-center justify-center rounded-full bg-background/70 text-dark-gray-2 transition hover:bg-background lg:right-8"
+          >
+            {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
+          </button>
+        )}
         {!showThumbs && (
           <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
             {images.map((img, i) => (

@@ -140,3 +140,18 @@
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* Produtos flutuando suavemente; no hover giram e crescem um pouco */
+@keyframes product-float {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -8px; rotate: -2deg; }
+}
+@utility product-float {
+  animation: product-float 4s ease-in-out infinite;
+  transition: scale .4s cubic-bezier(.22,.61,.36,1);
+  :where(.group):hover & { scale: 1.1; }
+}
+.reveal:nth-child(4n+2) .product-float { animation-delay: -1s; }
+.reveal:nth-child(4n+3) .product-float { animation-delay: -2s; }
+.reveal:nth-child(4n+4) .product-float { animation-delay: -3s; }
+@media (prefers-reduced-motion: reduce) { .product-float { animation: none; } }

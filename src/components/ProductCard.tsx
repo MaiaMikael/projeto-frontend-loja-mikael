@@ -14,13 +14,13 @@ export function ProductCard({ id, name, image, price, priceDiscount, category }:
   const discount = priceDiscount ? Math.round((1 - priceDiscount / price) * 100) : 0;
   const body = (
     <>
-      <div className="relative flex aspect-[292/321] items-center justify-center overflow-hidden rounded-sm bg-card">
+      <div className="relative flex aspect-[292/321] items-center justify-center overflow-hidden rounded-sm bg-card transition-[transform,box-shadow] duration-300 group-hover:-translate-y-1.5 group-hover:shadow-lg">
         {discount > 0 && (
           <span className="absolute top-3 left-3 rounded-full bg-badge px-3 py-1 text-xs font-bold text-dark-gray-2 lg:text-sm">
             {discount}% OFF
           </span>
         )}
-        <img src={image} alt={name} loading="lazy" className="h-4/5 w-4/5 object-contain transition-transform duration-300 group-hover:scale-105" />
+        <img src={image} alt={name} loading="lazy" className="product-float h-4/5 w-4/5 object-contain" />
       </div>
       {category && <p className="mt-3 text-xs font-bold text-light-gray">{category}</p>}
       <h3 className="mt-1 text-base text-dark-gray-2 lg:text-2xl">{name}</h3>

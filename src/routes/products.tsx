@@ -17,10 +17,10 @@ export const Route = createFileRoute("/products")({
   }),
   head: () => ({
     meta: [
-      { title: "Produtos | Loja Mikael Maia" },
-      { name: "description", content: "Veja todos os produtos da Loja Mikael Maia, filtre por marca, categoria e gênero." },
-      { property: "og:title", content: "Produtos | Loja Mikael Maia" },
-      { property: "og:description", content: "Filtre e ordene todos os produtos da Loja Mikael Maia." },
+      { title: "Produtos | Sua loja aqui" },
+      { name: "description", content: "Veja todos os produtos da Sua loja aqui, filtre por marca, categoria e gênero." },
+      { property: "og:title", content: "Produtos | Sua loja aqui" },
+      { property: "og:description", content: "Filtre e ordene todos os produtos da Sua loja aqui." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

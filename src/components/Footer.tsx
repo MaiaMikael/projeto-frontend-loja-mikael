@@ -31,7 +31,7 @@ export function Footer() {
         <Information
           title="Informação"
           informations={[
-            { text: "Sobre a Loja Mikael Maia", link: "#" },
+            { text: "Sobre a Sua loja aqui", link: "#" },
             { text: "Segurança", link: "#" },
             { text: "Wishlist", link: "#" },
             { text: "Blog", link: "#" },
@@ -60,7 +60,7 @@ export function Footer() {
       <div className="container-store">
         <hr className="border-dark-gray-2" />
         <div className="flex flex-col items-center gap-4 py-8">
-          <p className="text-center text-xs">© {new Date().getFullYear()} Loja Mikael Maia · Projeto Front End FIEC</p>
+          <p className="text-center text-xs">© {new Date().getFullYear()} Sua loja aqui · Projeto Front End FIEC</p>
           <InstagramLink />
         </div>
       </div>

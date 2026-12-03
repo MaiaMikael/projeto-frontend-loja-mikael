@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu, Search, X } from "lucide-react";
 import { Logo } from "./Logo";
@@ -17,6 +17,18 @@ export function Header() {
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const { user, cartCount, signIn, signOut } = useStore();
+  const [progress, setProgress] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? window.scrollY / max : 0);
+      setScrolled(window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const firstName = (user?.name ?? "").split(" ")[0];
 
   const onSearch = (e: FormEvent) => {
@@ -26,7 +38,7 @@ export function Header() {
   };
 
   return (
-    <header className="bg-background">
+    <header className={`nav-glass sticky top-0 z-40 border-b transition-shadow duration-300 ${scrolled ? "shadow-md" : "border-transparent"}`}>
       <div className="container-store flex items-center gap-6 py-6 lg:gap-10 lg:pt-8 lg:pb-6">
         <button
           type="button"
@@ -67,7 +79,7 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => signIn()}
-                className="hidden h-10 w-[114px] items-center justify-center rounded-sm bg-rubi text-sm font-bold text-primary-foreground transition-colors hover:bg-rubi-deep lg:inline-flex"
+                className="hidden h-10 w-[114px] items-center justify-center rounded-sm bg-rubi text-sm font-bold text-primary-foreground btn-wipe lg:inline-flex"
               >
                 Entrar
               </button>
@@ -110,8 +122,8 @@ export function Header() {
                 to={l.to}
                 onClick={() => setMenuOpen(false)}
                 activeOptions={{ exact: l.to === "/", includeSearch: false }}
-                className="inline-block border-b-2 border-transparent pb-1 text-base text-dark-gray-2 transition-colors hover:text-primary"
-                activeProps={{ className: "!border-primary font-bold !text-primary" }}
+                className="nav-link inline-block pb-1 text-sm font-medium tracking-[0.16em] text-dark-gray-2 uppercase transition-colors hover:text-primary"
+                activeProps={{ className: "is-active font-bold !text-primary" }}
               >
                 {l.label}
               </Link>
@@ -134,6 +146,7 @@ export function Header() {
           </li>
         </ul>
       </nav>
+      <span aria-hidden className="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-rubi" style={{ transform: `scaleX(${progress})` }} />
     </header>
   );
 }

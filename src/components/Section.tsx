@@ -25,7 +25,7 @@ export function Section({ title, titleAlign = "left", link, children, className 
   const isCentered = titleAlign === "center";
 
   return (
-    <section className={className}>
+    <section className={`reveal ${className ?? ""}`}>
       <div
         className={cn(
           "relative mb-5 flex items-center gap-4",

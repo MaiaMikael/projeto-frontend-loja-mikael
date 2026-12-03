@@ -7,10 +7,10 @@ import { formatPrice } from "@/data/products";
 export const Route = createFileRoute("/pedidos")({
   head: () => ({
     meta: [
-      { title: "Meus Pedidos | Loja Mikael Maia" },
-      { name: "description", content: "Acompanhe seus pedidos na Loja Mikael Maia." },
-      { property: "og:title", content: "Meus Pedidos | Loja Mikael Maia" },
-      { property: "og:description", content: "Acompanhe seus pedidos na Loja Mikael Maia." },
+      { title: "Meus Pedidos | Sua loja aqui" },
+      { name: "description", content: "Acompanhe seus pedidos na Sua loja aqui." },
+      { property: "og:title", content: "Meus Pedidos | Sua loja aqui" },
+      { property: "og:description", content: "Acompanhe seus pedidos na Sua loja aqui." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

@@ -37,8 +37,8 @@ export function ProductCard({ id, name, image, price, priceDiscount, category }:
     </>
   );
   return id ? (
-    <Link to="/product/$id" params={{ id }} className="group block">{body}</Link>
+    <Link to="/product/$id" params={{ id }} className="reveal group block">{body}</Link>
   ) : (
-    <div className="group">{body}</div>
+    <div className="reveal group">{body}</div>
   );
 }

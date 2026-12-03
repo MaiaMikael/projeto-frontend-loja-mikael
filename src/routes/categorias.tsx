@@ -4,10 +4,10 @@ import { Layout } from "@/components/Layout";
 export const Route = createFileRoute("/categorias")({
   head: () => ({
     meta: [
-      { title: "Categorias | Loja Mikael Maia" },
-      { name: "description", content: "Categorias da Loja Mikael Maia." },
-      { property: "og:title", content: "Categorias | Loja Mikael Maia" },
-      { property: "og:description", content: "Categorias da Loja Mikael Maia." },
+      { title: "Categorias | Sua loja aqui" },
+      { name: "description", content: "Categorias da Sua loja aqui." },
+      { property: "og:title", content: "Categorias | Sua loja aqui" },
+      { property: "og:description", content: "Categorias da Sua loja aqui." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

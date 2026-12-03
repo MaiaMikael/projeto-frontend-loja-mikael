@@ -9,10 +9,10 @@ import { formatPrice, getProduct } from "@/data/products";
 export const Route = createFileRoute("/carrinho")({
   head: () => ({
     meta: [
-      { title: "Carrinho | Loja Mikael Maia" },
-      { name: "description", content: "Revise os produtos do seu carrinho na Loja Mikael Maia." },
-      { property: "og:title", content: "Carrinho | Loja Mikael Maia" },
-      { property: "og:description", content: "Revise os produtos do seu carrinho na Loja Mikael Maia." },
+      { title: "Carrinho | Sua loja aqui" },
+      { name: "description", content: "Revise os produtos do seu carrinho na Sua loja aqui." },
+      { property: "og:title", content: "Carrinho | Sua loja aqui" },
+      { property: "og:description", content: "Revise os produtos do seu carrinho na Sua loja aqui." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

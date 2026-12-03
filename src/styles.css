@@ -105,3 +105,38 @@
 @utility bg-rubi-deep {
   background-image: var(--gradient-rubi-deep);
 }
+
+/* Navegação e animações inspiradas nas referências (nav de vidro, sublinhado, reveal) */
+:root { --nav-glass: color-mix(in oklab, var(--background) 88%, transparent); }
+@utility nav-glass {
+  background-color: var(--nav-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+@utility nav-link {
+  position: relative;
+  &::after {
+    content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;
+    background-image: var(--gradient-rubi);
+    transform: scaleX(0); transform-origin: right;
+    transition: transform .4s cubic-bezier(.22,.61,.36,1);
+  }
+  &:hover::after, &.is-active::after { transform: scaleX(1); transform-origin: left; }
+}
+@utility btn-wipe {
+  position: relative; overflow: hidden; isolation: isolate;
+  &::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background-image: var(--gradient-rubi-deep);
+    transform: translateY(100%); transition: transform .45s cubic-bezier(.22,.61,.36,1);
+  }
+  &:hover::before { transform: translateY(0); }
+}
+@utility reveal {
+  opacity: 0; transform: translateY(26px);
+  transition: opacity .9s cubic-bezier(.22,.61,.36,1), transform .9s cubic-bezier(.22,.61,.36,1);
+  &.in { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

@@ -6,7 +6,7 @@ export function Logo({ variant = "default" }: { variant?: "default" | "white" })
   return (
     <Link
       to="/"
-      aria-label="Loja Mikael Maia - página inicial"
+      aria-label="Sua loja aqui - página inicial"
       className="inline-flex shrink-0 items-center gap-3"
     >
       <img
@@ -22,7 +22,7 @@ export function Logo({ variant = "default" }: { variant?: "default" | "white" })
             variant === "white" ? "text-primary-foreground" : "text-dark-gray"
           }`}
         >
-          Loja <span className="text-primary">Mikael Maia</span>
+          Sua <span className="text-primary">loja aqui</span>
         </span>
         <span className="mt-1 text-[10px] font-semibold tracking-[0.18em] text-light-gray uppercase">
           Projeto Front End

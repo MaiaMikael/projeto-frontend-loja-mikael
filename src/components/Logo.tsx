@@ -24,9 +24,6 @@ export function Logo({ variant = "default" }: { variant?: "default" | "white" })
         >
           Sua <span className="text-primary">loja aqui</span>
         </span>
-        <span className="mt-1 text-[10px] font-semibold tracking-[0.18em] text-light-gray uppercase">
-          Projeto Front End
-        </span>
       </span>
     </Link>
   );

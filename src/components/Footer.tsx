@@ -60,7 +60,7 @@ export function Footer() {
       <div className="container-store">
         <hr className="border-dark-gray-2" />
         <div className="flex flex-col items-center gap-4 py-8">
-          <p className="text-center text-xs">© {new Date().getFullYear()} Sua loja aqui · Projeto Front End FIEC</p>
+          <p className="text-center text-xs">© {new Date().getFullYear()} Sua loja aqui</p>
           <InstagramLink />
         </div>
       </div>

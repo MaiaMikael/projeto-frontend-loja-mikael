@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from "react";
 import { useLocation } from "@tanstack/react-router";
 import { Header } from "./Header";
+import { PromoBar } from "./PromoBar";
 import { Footer } from "./Footer";
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -19,6 +20,7 @@ export function Layout({ children }: { children: ReactNode }) {
   }, [pathname]);
   return (
     <div className="flex min-h-screen flex-col">
+      <PromoBar />
       <Header />
       <main className="flex-1 bg-surface">{children}</main>
       <Footer />

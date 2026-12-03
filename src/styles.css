@@ -155,3 +155,36 @@
 .reveal:nth-child(4n+3) .product-float { animation-delay: -2s; }
 .reveal:nth-child(4n+4) .product-float { animation-delay: -3s; }
 @media (prefers-reduced-motion: reduce) { .product-float { animation: none; } }
+
+/* Barra de promoções no topo: aviso piscando, mensagens trocando sozinhas e brilho passando */
+@keyframes promo-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+@utility promo-blink {
+  animation: promo-blink 1.05s ease-in-out infinite;
+}
+@keyframes promo-swap {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
+}
+@utility promo-swap {
+  animation: promo-swap .5s cubic-bezier(.22,.61,.36,1);
+}
+@keyframes promo-sheen {
+  0% { transform: translateX(-140%); }
+  60%, 100% { transform: translateX(140%); }
+}
+@utility promo-sheen {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  &::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 45%;
+    background-image: linear-gradient(90deg, transparent, color-mix(in oklab, var(--primary-foreground) 25%, transparent), transparent);
+    animation: promo-sheen 4.5s ease-in-out infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo-blink { animation: none; }
+  .promo-swap { animation: none; }
+  .promo-sheen::after { animation: none; }
+}

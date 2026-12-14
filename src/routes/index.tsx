@@ -3,6 +3,7 @@ import { Layout } from "@/components/Layout";
 import { Gallery } from "@/components/Gallery";
 import { Section } from "@/components/Section";
 import { ProductListing } from "@/components/ProductListing";
+import { SneakerMarquee } from "@/components/SneakerMarquee";
 import { homeSlides, products } from "@/data/products";
 
 export const Route = createFileRoute("/")({
@@ -30,16 +31,23 @@ function HomePage() {
     <Layout>
       <Gallery images={homeSlides} width={1440} height={681} className="mx-auto" />
 
+      <SneakerMarquee />
+
       <div className="container-store flex flex-col gap-16 py-16 lg:gap-20 lg:py-20">
         <Section title="Coleções em destaque" titleAlign="center">
           <div className="grid gap-4 md:grid-cols-3 lg:gap-6">
             {collections.map((c) => (
               <Link key={c.src} to="/products" className="group relative block overflow-hidden rounded-sm">
-                <img src={c.src} alt={c.alt} className="w-full transition-transform duration-300 group-hover:scale-105" />
-                <span className="absolute top-5 left-6 rounded-full bg-badge px-3 py-1 text-sm font-bold text-dark-gray-2">
+                <img
+                  src={c.src}
+                  alt={c.alt}
+                  className="w-full transition-transform duration-700 ease-out group-hover:scale-110 group-hover:-rotate-1"
+                />
+                <span aria-hidden className="shoe-shine" />
+                <span className="shoe-badge absolute top-5 left-6 rounded-full bg-badge px-3 py-1 text-sm font-bold text-dark-gray-2">
                   {c.off}
                 </span>
-                <span className="absolute bottom-6 left-6 rounded-lg bg-background px-6 py-2.5 text-sm font-bold text-primary">
+                <span className="absolute bottom-6 left-6 rounded-lg bg-background px-6 py-2.5 text-sm font-bold text-primary transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-rubi group-hover:text-primary-foreground">
                   Comprar
                 </span>
               </Link>

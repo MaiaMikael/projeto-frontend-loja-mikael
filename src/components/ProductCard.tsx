@@ -14,16 +14,41 @@ export function ProductCard({ id, name, image, price, priceDiscount, category }:
   const discount = priceDiscount ? Math.round((1 - priceDiscount / price) * 100) : 0;
   const body = (
     <>
-      <div className="relative flex aspect-[292/321] items-center justify-center overflow-hidden rounded-sm bg-card transition-[transform,box-shadow] duration-300 group-hover:-translate-y-1.5 group-hover:shadow-lg">
+      <div className="relative flex aspect-[292/321] items-center justify-center overflow-hidden rounded-sm bg-card transition-[transform,box-shadow] duration-500 group-hover:-translate-y-2 group-hover:shadow-xl">
         {discount > 0 && (
-          <span className="absolute top-3 left-3 rounded-full bg-badge px-3 py-1 text-xs font-bold text-dark-gray-2 lg:text-sm">
+          <span className="shoe-badge absolute top-3 left-3 z-10 rounded-full bg-badge px-3 py-1 text-xs font-bold text-dark-gray-2 lg:text-sm">
             {discount}% OFF
           </span>
         )}
-        <img src={image} alt={name} loading="lazy" className="product-float h-4/5 w-4/5 object-contain" />
+
+        {/* sombra no chão que respira junto com o tênis */}
+        <span
+          aria-hidden
+          className="shoe-shadow pointer-events-none absolute bottom-6 left-1/2 h-3 w-1/2 rounded-full"
+        />
+
+        {/* palco: inclina e cresce no hover; dentro dele o tênis flutua e gira */}
+        <div className="shoe-stage relative flex h-full w-full items-center justify-center">
+          <img
+            src={image}
+            alt={name}
+            loading="lazy"
+            className="shoe-float h-4/5 w-4/5 object-contain"
+          />
+        </div>
+
+        {/* brilho diagonal passando no hover */}
+        <span aria-hidden className="shoe-shine" />
+
+        {/* chamada que sobe no hover */}
+        <span className="pointer-events-none absolute inset-x-3 bottom-3 translate-y-4 rounded-sm bg-rubi px-3 py-2 text-center text-xs font-bold text-primary-foreground opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+          Ver produto
+        </span>
       </div>
       {category && <p className="mt-3 text-xs font-bold text-light-gray">{category}</p>}
-      <h3 className="mt-1 text-base text-dark-gray-2 lg:text-2xl">{name}</h3>
+      <h3 className="mt-1 text-base text-dark-gray-2 transition-colors duration-300 group-hover:text-primary lg:text-2xl">
+        {name}
+      </h3>
       <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
         {priceDiscount ? (
           <>

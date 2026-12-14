@@ -141,20 +141,111 @@
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 
-/* Produtos flutuando suavemente; no hover giram e crescem um pouco */
-@keyframes product-float {
-  0%, 100% { translate: 0 0; rotate: 0deg; }
-  50% { translate: 0 -8px; rotate: -2deg; }
+/* ===== TÊNIS EM MOVIMENTO =====
+   Flutuação com giro, sombra que respira, brilho passando, inclinação 3D no hover,
+   selo pulsando e esteira rolante de tênis. */
+
+@keyframes shoe-float {
+  0%, 100% { translate: 0 0; rotate: -2.5deg; }
+  25% { translate: 2px -7px; rotate: 1.5deg; }
+  50% { translate: 0 -13px; rotate: 3deg; }
+  75% { translate: -2px -7px; rotate: 0deg; }
 }
-@utility product-float {
-  animation: product-float 4s ease-in-out infinite;
-  transition: scale .4s cubic-bezier(.22,.61,.36,1);
-  :where(.group):hover & { scale: 1.1; }
+@keyframes shoe-shadow {
+  0%, 100% { opacity: .22; transform: translateX(-50%) scaleX(1); }
+  50% { opacity: .08; transform: translateX(-50%) scaleX(.68); }
 }
-.reveal:nth-child(4n+2) .product-float { animation-delay: -1s; }
-.reveal:nth-child(4n+3) .product-float { animation-delay: -2s; }
-.reveal:nth-child(4n+4) .product-float { animation-delay: -3s; }
-@media (prefers-reduced-motion: reduce) { .product-float { animation: none; } }
+@keyframes shoe-shine {
+  0% { transform: translateX(-170%) rotate(18deg); }
+  60%, 100% { transform: translateX(170%) rotate(18deg); }
+}
+@keyframes shoe-badge {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.09) rotate(-3deg); }
+}
+@keyframes shoe-track {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes slide-kenburns {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to { transform: scale(1.12) translate3d(-1.5%, -1.5%, 0); }
+}
+
+/* Palco do tênis: inclina e cresce no hover do card */
+@utility shoe-stage {
+  perspective: 900px;
+  transition: transform .55s cubic-bezier(.22,.61,.36,1);
+  :where(.group):hover & { transform: translateY(-6px) rotate(-6deg) scale(1.08); }
+}
+
+/* Tênis flutuando sozinho, com giro suave */
+@utility shoe-float {
+  animation: shoe-float 5.5s ease-in-out infinite;
+  will-change: translate, rotate;
+  transition: filter .4s ease;
+  :where(.group):hover & { filter: drop-shadow(0 14px 18px color-mix(in oklab, var(--dark-gray) 28%, transparent)); }
+}
+
+/* Sombra no chão que encolhe quando o tênis sobe */
+@utility shoe-shadow {
+  animation: shoe-shadow 5.5s ease-in-out infinite;
+  background-image: radial-gradient(ellipse at center, color-mix(in oklab, var(--dark-gray) 60%, transparent), transparent 72%);
+  filter: blur(5px);
+}
+
+/* Brilho diagonal que atravessa o tênis no hover */
+@utility shoe-shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+  &::after {
+    content: "";
+    position: absolute;
+    top: -35%;
+    bottom: -35%;
+    width: 38%;
+    background-image: linear-gradient(90deg, transparent, color-mix(in oklab, var(--background) 88%, transparent), transparent);
+    transform: translateX(-170%) rotate(18deg);
+  }
+  :where(.group):hover &::after { animation: shoe-shine 1.15s ease-out; }
+}
+
+/* Selo de desconto pulsando de leve */
+@utility shoe-badge {
+  animation: shoe-badge 2.6s ease-in-out infinite;
+}
+
+/* Esteira rolante de tênis */
+@utility shoe-track {
+  animation: shoe-track 32s linear infinite;
+  &:hover { animation-play-state: paused; }
+}
+
+/* Banner com zoom lento (efeito Ken Burns) na imagem ativa */
+@utility slide-kenburns {
+  animation: slide-kenburns 7s ease-out both;
+}
+
+/* Descompasso entre os tênis para não flutuarem todos juntos */
+.reveal:nth-child(4n+2) .shoe-float,
+.reveal:nth-child(4n+2) .shoe-shadow { animation-delay: -1.4s; }
+.reveal:nth-child(4n+3) .shoe-float,
+.reveal:nth-child(4n+3) .shoe-shadow { animation-delay: -2.8s; }
+.reveal:nth-child(4n+4) .shoe-float,
+.reveal:nth-child(4n+4) .shoe-shadow { animation-delay: -4.1s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shoe-float,
+  .shoe-shadow,
+  .shoe-badge,
+  .shoe-track,
+  .slide-kenburns { animation: none; }
+  .shoe-stage { transition: none; }
+  .shoe-shine::after { animation: none; }
+}
 
 /* Barra de promoções no topo: aviso piscando, mensagens trocando sozinhas e brilho passando */
 @keyframes promo-blink {

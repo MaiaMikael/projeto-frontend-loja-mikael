@@ -41,7 +41,12 @@ export function Gallery({ images, width = 1440, height = 681, radius = "0px", sh
           style={{ transform: `translateX(-${index * 100}%)` }}
         >
           {images.map((img, i) => (
-            <img key={img.src} src={img.src} alt={`Imagem ${i + 1}`} className="h-full w-full shrink-0 object-cover" />
+            <img
+              key={img.src}
+              src={img.src}
+              alt={`Imagem ${i + 1}`}
+              className={`h-full w-full shrink-0 object-cover ${i === index ? "slide-kenburns" : ""}`}
+            />
           ))}
         </div>
         <button

@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { formatPrice } from "@/data/products";
+import { imageFallback } from "@/lib/product-image";
 
 export interface ProductCardProps {
   id?: string | undefined;
@@ -40,7 +41,12 @@ export function ProductCard({ id, name, image, price, priceDiscount, category, b
             src={image}
             alt={name}
             loading="lazy"
-            className="shoe-float h-4/5 w-4/5 object-contain"
+            onError={(e) => {
+              const el = e.currentTarget;
+              const fallback = imageFallback(id ?? name);
+              if (el.src !== fallback) el.src = fallback;
+            }}
+            className="shoe-float h-[88%] w-[88%] rounded-sm object-cover shadow-sm"
           />
         </div>
 

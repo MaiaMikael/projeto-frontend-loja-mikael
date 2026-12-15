@@ -45,7 +45,7 @@ function Page() {
                 <ul className="flex flex-col gap-3">
                   {o.items.map((it, i) => (
                     <li key={i} className="flex items-center gap-4">
-                      <img src={it.image} alt="" className="size-14 rounded-sm bg-light-gray-3 object-contain" />
+                      <img src={it.image} alt="" className="size-14 rounded-sm bg-light-gray-3 object-cover" />
                       <span className="flex-1 text-dark-gray-2">{it.name} <span className="text-sm text-dark-gray-3">· Tam. {it.size} · {it.quantity}x</span></span>
                       <span className="text-dark-gray-2">{formatPrice(it.price * it.quantity)}</span>
                     </li>

@@ -1,3 +1,5 @@
+import { productGallery, productImage } from "@/lib/product-image";
+
 export type Gender = "Masculino" | "Feminino" | "Unisex";
 export type Department = "Roupas" | "Calçados" | "Acessórios";
 export type ProductBadge = "Tendência" | "Novo" | "Best-seller" | "Últimas peças";
@@ -27,8 +29,6 @@ export interface Product {
   tags: string[];
   collection: string;
 }
-
-const thumb = (n: number) => `/images/product-thumb-${((n - 1) % 5) + 1}.jpeg`;
 
 const C = {
   preto: { name: "Preto", hex: "#1C1C1C" },
@@ -131,7 +131,7 @@ export const products: Product[] = drafts.map((d, i) => ({
   brand: d.brand,
   gender: d.gender,
   department: d.department,
-  image: thumb(i + 1),
+  image: productImage(d.category, i + 1),
   price: d.price,
   ...(d.off ? { priceDiscount: Number((d.price * (1 - d.off)).toFixed(2)) } : {}),
   reference: `38416711${String(i + 1).padStart(2, "0")}`,
@@ -145,9 +145,22 @@ export const products: Product[] = drafts.map((d, i) => ({
   collection: d.collection ?? "Essenciais",
 }));
 
-export const productImages = [1, 2, 3, 4, 5].map((n) => ({ src: `/images/produc-image-${n}.jpeg` }));
+/** Galeria da página do produto: fotos aleatórias da mesma categoria da peça. */
+export const galleryFor = (p: Pick<Product, "category" | "id">) => productGallery(p.category, p.id);
 
-export const homeSlides = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ src: `/images/home-slide-${n}.jpeg` }));
+export const productImages = galleryFor({ category: "Vestidos", id: "1" });
+
+/** Banner da home: moda feminina, masculina, calçados e acessórios em ordem aleatória. */
+export const homeSlides = [
+  "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=1600&q=80",
+].map((src) => ({ src }));
 
 export function getProduct(id: string) {
   return products.find((p) => p.id === id);

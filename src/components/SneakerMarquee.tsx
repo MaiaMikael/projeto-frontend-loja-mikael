@@ -13,8 +13,8 @@ function Group() {
           params={{ id: p.id }}
           className="group flex shrink-0 items-center gap-4"
         >
-          <div className="shoe-stage flex size-16 items-center justify-center rounded-full bg-card shadow-sm">
-            <img src={p.image} alt={p.name} loading="lazy" className="shoe-float size-12 object-contain" />
+          <div className="shoe-stage flex size-16 items-center justify-center overflow-hidden rounded-full bg-card shadow-sm">
+            <img src={p.image} alt={p.name} loading="lazy" className="shoe-float size-14 rounded-full object-cover" />
           </div>
           <div className="whitespace-nowrap">
             <p className="text-[10px] font-bold tracking-[0.18em] text-light-gray uppercase">

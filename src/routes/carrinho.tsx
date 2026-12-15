@@ -56,7 +56,7 @@ function CartPage() {
                 if (!p) return null;
                 return (
                   <li key={item.id} className="flex gap-4 rounded-lg bg-background p-4">
-                    <img src={p.image} alt={p.name} className="size-24 rounded-sm bg-light-gray-3 object-contain" />
+                    <img src={p.image} alt={p.name} className="size-24 rounded-sm bg-light-gray-3 object-cover" />
                     <div className="flex flex-1 flex-col gap-2">
                       <Link to="/product/$id" params={{ id: p.id }} className="font-bold text-dark-gray-2 hover:text-primary">{p.name}</Link>
                       <div className="flex items-center gap-3 text-sm text-dark-gray-3">

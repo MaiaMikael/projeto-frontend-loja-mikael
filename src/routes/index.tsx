@@ -31,9 +31,24 @@ export const Route = createFileRoute("/")({
 });
 
 const collections = [
-  { src: "/images/collection-1.png", alt: "Novo drop feminino", off: "30% OFF", search: { gender: "Feminino" } },
-  { src: "/images/collection-2.png", alt: "Coleção masculina", off: "30% OFF", search: { gender: "Masculino" } },
-  { src: "/images/collection-3.png", alt: "Acessórios da estação", off: "25% OFF", search: { department: "Acessórios" } },
+  {
+    src: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80",
+    alt: "Novo drop de vestidos femininos",
+    off: "30% OFF",
+    search: { gender: "Feminino" },
+  },
+  {
+    src: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80",
+    alt: "Coleção masculina de camisas e calças",
+    off: "30% OFF",
+    search: { gender: "Masculino" },
+  },
+  {
+    src: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+    alt: "Calçados e tênis da estação",
+    off: "25% OFF",
+    search: { department: "Calçados" },
+  },
 ];
 
 const genderCards = [
@@ -42,14 +57,14 @@ const genderCards = [
     title: "Moda feminina",
     text: "Vestidos midi, alfaiataria, croppeds e conjuntos plissados.",
     search: { gender: "Feminino" },
-    image: "/images/collection-1.png",
+    image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80",
   },
   {
     label: "Masculino",
     title: "Moda masculina",
     text: "Oversized, cargo, linho e alfaiataria para o dia a dia.",
     search: { gender: "Masculino" },
-    image: "/images/collection-2.png",
+    image: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1200&q=80",
   },
 ];
 

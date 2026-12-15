@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import arrowLeft from "@/assets/icons/arrow-left.svg";
 import arrowRight from "@/assets/icons/arrow-right.svg";
+import { imageFallback } from "@/lib/product-image";
 
 interface GalleryProps {
   images: { src: string }[];
@@ -45,6 +46,11 @@ export function Gallery({ images, width = 1440, height = 681, radius = "0px", sh
               key={img.src}
               src={img.src}
               alt={`Imagem ${i + 1}`}
+              onError={(e) => {
+                const el = e.currentTarget;
+                const fallback = imageFallback(img.src, 1200, 900);
+                if (el.src !== fallback) el.src = fallback;
+              }}
               className={`h-full w-full shrink-0 object-cover ${i === index ? "slide-kenburns" : ""}`}
             />
           ))}
@@ -102,7 +108,16 @@ export function Gallery({ images, width = 1440, height = 681, radius = "0px", sh
               className={`h-[95px] w-[117px] shrink-0 overflow-hidden border-2 bg-soft ${i === index ? "border-primary" : "border-transparent"}`}
               style={{ borderRadius: radius }}
             >
-              <img src={img.src} alt="" className="h-full w-full object-cover" />
+              <img
+                src={img.src}
+                alt=""
+                onError={(e) => {
+                  const el = e.currentTarget;
+                  const fallback = imageFallback(img.src, 400, 320);
+                  if (el.src !== fallback) el.src = fallback;
+                }}
+                className="h-full w-full object-cover"
+              />
             </button>
           ))}
         </div>

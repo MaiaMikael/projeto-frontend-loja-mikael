@@ -8,7 +8,7 @@ import { ProductOptions } from "@/components/ProductOptions";
 import { Section } from "@/components/Section";
 import { ProductListing } from "@/components/ProductListing";
 import { useStore } from "@/lib/store";
-import { getProduct, productImages, products } from "@/data/products";
+import { galleryFor, getProduct, products } from "@/data/products";
 
 export const Route = createFileRoute("/product/$id")({
   loader: ({ params }) => {
@@ -72,7 +72,7 @@ function ProductViewPage() {
           / {product.category} / <span className="text-light-gray">{product.name}</span>
         </nav>
         <div className="flex flex-col gap-10 lg:flex-row">
-          <Gallery key={product.id} images={productImages} showThumbs width={700} height={570} radius="4px" className="lg:flex-[0_1_700px]" />
+          <Gallery key={product.id} images={galleryFor(product)} showThumbs width={700} height={570} radius="4px" className="lg:flex-[0_1_700px]" />
           <div className="flex-1">
             <BuyBox
               name={product.name}

@@ -3,13 +3,23 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu, Search, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { useStore } from "@/lib/store";
+import { storeConfig } from "@/lib/site";
 import miniCart from "@/assets/icons/mini-cart.svg";
 
 const navLinks = [
   { to: "/", label: "Home" },
-  { to: "/products", label: "Produtos" },
   { to: "/categorias", label: "Categorias" },
   { to: "/pedidos", label: "Meus Pedidos" },
+] as const;
+
+// Vitrine por departamento: cada item leva a busca já filtrada.
+const departments = [
+  { label: "Feminino", search: { gender: "Feminino" } },
+  { label: "Masculino", search: { gender: "Masculino" } },
+  { label: "Roupas", search: { department: "Roupas" } },
+  { label: "Calçados", search: { department: "Calçados" } },
+  { label: "Acessórios", search: { department: "Acessórios" } },
+  { label: "Tendências", search: { tag: "Tendência" } },
 ] as const;
 
 export function Header() {
@@ -54,7 +64,7 @@ export function Header() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Pesquisar produto..."
+              placeholder="Pesquisar vestido, camiseta, tênis..."
               aria-label="Pesquisar produto"
               className="h-full flex-1 bg-transparent text-base text-dark-gray-2 outline-none placeholder:text-light-gray"
             />
@@ -101,7 +111,7 @@ export function Header() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Pesquisar produto..."
+            placeholder="Pesquisar vestido, camiseta, tênis..."
             aria-label="Pesquisar produto"
             className="h-full flex-1 bg-transparent text-sm text-dark-gray-2 outline-none placeholder:text-light-gray"
           />
@@ -115,7 +125,7 @@ export function Header() {
         className={`container-store ${menuOpen ? "block" : "hidden"} pb-4 lg:block lg:pb-6`}
         aria-label="Navegação principal"
       >
-        <ul className="flex flex-col gap-4 lg:flex-row lg:gap-8">
+        <ul className="flex flex-col gap-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-8">
           {navLinks.map((l) => (
             <li key={l.to}>
               <Link
@@ -126,6 +136,20 @@ export function Header() {
                 activeProps={{ className: "is-active font-bold !text-primary" }}
               >
                 {l.label}
+              </Link>
+            </li>
+          ))}
+          <li aria-hidden className="hidden h-4 w-px bg-light-gray-2 lg:block" />
+          {departments.map((d) => (
+            <li key={d.label}>
+              <Link
+                to="/products"
+                search={d.search}
+                onClick={() => setMenuOpen(false)}
+                className="nav-link inline-block pb-1 text-sm font-medium tracking-[0.16em] text-dark-gray-2 uppercase transition-colors hover:text-primary"
+                activeProps={{ className: "is-active font-bold !text-primary" }}
+              >
+                {d.label}
               </Link>
             </li>
           ))}
@@ -147,6 +171,7 @@ export function Header() {
         </ul>
       </nav>
       <span aria-hidden className="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-rubi" style={{ transform: `scaleX(${progress})` }} />
+      <span className="sr-only">{storeConfig.tagline}</span>
     </header>
   );
 }

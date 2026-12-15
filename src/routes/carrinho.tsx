@@ -5,6 +5,7 @@ import { Layout } from "@/components/Layout";
 import { SignInPrompt } from "@/components/SignInPrompt";
 import { cartLineTotal, useStore } from "@/lib/store";
 import { formatPrice, getProduct } from "@/data/products";
+import { storeConfig } from "@/lib/site";
 
 export const Route = createFileRoute("/carrinho")({
   head: () => ({
@@ -80,8 +81,25 @@ function CartPage() {
             </ul>
             <aside className="h-fit rounded-lg bg-background p-6 lg:w-80">
               <h2 className="text-lg font-bold text-dark-gray-2">Resumo</h2>
-              <div className="mt-4 flex justify-between text-dark-gray-2"><span>Frete</span><span>Grátis</span></div>
-              <div className="mt-2 flex justify-between text-xl font-bold text-dark-gray-2"><span>Total</span><span>{formatPrice(cartTotal)}</span></div>
+              <div className="mt-4 flex justify-between text-dark-gray-2"><span>Frete</span><span>{cartTotal >= storeConfig.freeShippingFrom ? "Grátis" : formatPrice(19.9)}</span></div>
+              <div className="mt-2 flex justify-between text-xl font-bold text-dark-gray-2"><span>Total</span><span>{formatPrice(cartTotal >= storeConfig.freeShippingFrom ? cartTotal : cartTotal + 19.9)}</span></div>
+              <p className="mt-2 text-xs text-dark-gray-3">
+                ou em até {storeConfig.installments}x de{" "}
+                {formatPrice((cartTotal >= storeConfig.freeShippingFrom ? cartTotal : cartTotal + 19.9) / storeConfig.installments)} sem juros
+              </p>
+              <div className="mt-4">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-light-gray-3">
+                  <span
+                    className="block h-full rounded-full bg-rubi transition-all duration-500"
+                    style={{ width: `${Math.min(100, (cartTotal / storeConfig.freeShippingFrom) * 100)}%` }}
+                  />
+                </div>
+                <p className="mt-2 text-xs text-dark-gray-3">
+                  {cartTotal >= storeConfig.freeShippingFrom
+                    ? "Você ganhou frete grátis!"
+                    : `Faltam ${formatPrice(storeConfig.freeShippingFrom - cartTotal)} para o frete grátis.`}
+                </p>
+              </div>
               <button type="button" disabled={busy} onClick={() => void finish()} className="mt-6 h-12 w-full rounded-lg bg-rubi font-bold text-primary-foreground hover:bg-rubi-deep disabled:opacity-60">
                 {busy ? "Finalizando..." : "FINALIZAR COMPRA"}
               </button>

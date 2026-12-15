@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { products, effectivePrice, formatPrice } from "@/data/products";
+import { effectivePrice, formatPrice, trendingProducts } from "@/data/products";
 
-const strip = products.slice(0, 8);
+const strip = trendingProducts.slice(0, 10);
 
 function Group() {
   return (
@@ -17,7 +17,9 @@ function Group() {
             <img src={p.image} alt={p.name} loading="lazy" className="shoe-float size-12 object-contain" />
           </div>
           <div className="whitespace-nowrap">
-            <p className="text-[10px] font-bold tracking-[0.18em] text-light-gray uppercase">{p.brand}</p>
+            <p className="text-[10px] font-bold tracking-[0.18em] text-light-gray uppercase">
+              {p.brand} · {p.department}
+            </p>
             <p className="text-sm font-semibold text-dark-gray-2 transition-colors group-hover:text-primary">
               {p.name}
             </p>
@@ -30,10 +32,10 @@ function Group() {
   );
 }
 
-/** Esteira rolante de tênis: passa sozinha e pausa quando o mouse encosta. */
+/** Esteira rolante de destaques: passa sozinha e pausa quando o mouse encosta. */
 export function SneakerMarquee() {
   return (
-    <section aria-label="Tênis em destaque" className="overflow-hidden border-y border-light-gray-2 bg-surface py-6">
+    <section aria-label="Destaques da loja" className="overflow-hidden border-y border-light-gray-2 bg-surface py-6">
       <div className="shoe-track flex w-max">
         <Group />
         <Group />

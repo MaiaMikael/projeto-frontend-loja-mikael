@@ -1,6 +1,7 @@
 import { Logo } from "./Logo";
 import { Information } from "./Information";
 import { InstagramLink } from "./InstagramLink";
+import { storeConfig } from "@/lib/site";
 import facebook from "@/assets/icons/facebook.svg";
 import instagram from "@/assets/icons/instagram.svg";
 import twitter from "@/assets/icons/twitter.svg";
@@ -18,7 +19,8 @@ export function Footer() {
         <div className="max-w-xs">
           <Logo variant="white" />
           <p className="mt-6 text-sm leading-relaxed">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+            Moda feminina e masculina com as tendências de agora: roupas, calçados e acessórios
+            selecionados para montar looks atuais todos os dias.
           </p>
           <div className="mt-6 flex items-center gap-6">
             {socials.map((s) => (
@@ -32,9 +34,9 @@ export function Footer() {
           title="Informação"
           informations={[
             { text: "Sobre a Sua loja aqui", link: "#" },
-            { text: "Segurança", link: "#" },
-            { text: "Wishlist", link: "#" },
-            { text: "Blog", link: "#" },
+            { text: "Trocas e devoluções", link: "#" },
+            { text: "Guia de tamanhos", link: "#" },
+            { text: "Blog de tendências", link: "#" },
             { text: "Trabalhe conosco", link: "#" },
             { text: "Meus Pedidos", link: "/pedidos" },
           ]}
@@ -42,25 +44,30 @@ export function Footer() {
         <Information
           title="Categorias"
           informations={[
+            { text: "Vestidos", link: "/products" },
             { text: "Camisetas", link: "/products" },
             { text: "Calças", link: "/products" },
-            { text: "Bonés", link: "/products" },
-            { text: "Headphones", link: "/products" },
+            { text: "Jaquetas", link: "/products" },
             { text: "Tênis", link: "/products" },
+            { text: "Bolsas e acessórios", link: "/products" },
           ]}
         />
         <Information
           title="Contato"
           informations={[
-            { text: "Av. Santos Dumont, 1510 - 1 andar - Aldeota, Fortaleza - CE, 60150-161" },
-            { text: "(85) 3051-3411" },
+            { text: storeConfig.contact.address },
+            { text: storeConfig.contact.phone },
+            { text: storeConfig.contact.whatsapp },
+            { text: storeConfig.contact.email },
           ]}
         />
       </div>
       <div className="container-store">
         <hr className="border-dark-gray-2" />
         <div className="flex flex-col items-center gap-4 py-8">
-          <p className="text-center text-xs">© {new Date().getFullYear()} Sua loja aqui</p>
+          <p className="text-center text-xs">
+            © {new Date().getFullYear()} {storeConfig.name} {storeConfig.nameHighlight} · Moda feminina e masculina
+          </p>
           <InstagramLink />
         </div>
       </div>

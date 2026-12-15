@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import starIcon from "@/assets/icons/star-icon.svg";
 import { formatPrice } from "@/data/products";
+import { storeConfig } from "@/lib/site";
 
 interface BuyBoxProps {
   name: string;
@@ -42,6 +43,13 @@ export function BuyBox({ name, reference, stars, rating, price, priceDiscount, d
           <span className="text-[32px] font-bold text-dark-gray-2">{formatPrice(price)}</span>
         )}
       </div>
+      <p className="-mt-2 text-sm text-dark-gray-3">
+        ou em até {storeConfig.installments}x de{" "}
+        <strong className="text-dark-gray-2">
+          {formatPrice((priceDiscount ?? price) / storeConfig.installments)}
+        </strong>{" "}
+        sem juros
+      </p>
       <div>
         <h2 className="mb-2 text-sm font-bold text-light-gray">Descrição do produto</h2>
         <p className="text-sm leading-relaxed text-dark-gray-2">{description}</p>

@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
+import { storeConfig } from "@/lib/site";
 
 // Avisos de promoção que passam sozinhos no topo da loja, acima do menu.
-export const promoMessages = [
-  { text: "Frete grátis acima de R$ 299", href: "/products" },
-  { text: "30% OFF em tênis selecionados", href: "/products" },
-  { text: "Até 12x sem juros em toda a loja", href: "/products" },
-] as const;
+// Vêm da configuração da loja (white-label): cada cliente edita em src/lib/site.ts.
+export const promoMessages = storeConfig.promos;
 
 const ROTATE_MS = 3500;
 
@@ -33,7 +31,7 @@ export function PromoBar() {
 
   if (!open) return null;
 
-  const current = promoMessages[index] ?? promoMessages[0];
+  const current = promoMessages[index] ?? promoMessages[0] ?? { text: "", href: "/products" as const };
 
   return (
     <div

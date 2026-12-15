@@ -41,7 +41,9 @@ export const Route = createFileRoute("/product/$id")({
 
 function ProductViewPage() {
   const { product } = Route.useLoaderData();
-  const related = products.filter((p) => p.id !== product.id).slice(0, 4);
+  const related = products
+    .filter((p) => p.id !== product.id && (p.department === product.department || p.gender === product.gender))
+    .slice(0, 4);
   const { addToCart } = useStore();
   const navigate = useNavigate();
   const [size, setSize] = useState("");
@@ -63,8 +65,11 @@ function ProductViewPage() {
       <div className="container-store py-8 lg:py-10">
         <nav className="mb-6 text-sm text-dark-gray-2" aria-label="Você está em">
           <Link to="/" className="font-bold hover:text-primary">Home</Link> /{" "}
-          <Link to="/products" className="font-bold hover:text-primary">Produtos</Link> / {product.category} /{" "}
-          <span className="text-light-gray">{product.name}</span>
+          <Link to="/products" className="font-bold hover:text-primary">Produtos</Link> /{" "}
+          <Link to="/products" search={{ department: product.department }} className="font-bold hover:text-primary">
+            {product.department}
+          </Link>{" "}
+          / {product.category} / <span className="text-light-gray">{product.name}</span>
         </nav>
         <div className="flex flex-col gap-10 lg:flex-row">
           <Gallery key={product.id} images={productImages} showThumbs width={700} height={570} radius="4px" className="lg:flex-[0_1_700px]" />
@@ -84,17 +89,39 @@ function ProductViewPage() {
               busy={busy}
             >
               <div>
-                <h2 className="mb-2 text-sm font-bold text-light-gray">Tamanho</h2>
-                <ProductOptions options={["39", "40", "41", "42", "43"]} shape="square" radius="4px" type="text" onChange={setSize} />
+                <h2 className="mb-2 text-sm font-bold text-light-gray">
+                  {product.department === "Calçados" ? "Numeração" : "Tamanho"}
+                </h2>
+                <ProductOptions options={product.sizes} shape="square" radius="4px" type="text" onChange={setSize} />
               </div>
               <div>
                 <h2 className="mb-2 text-sm font-bold text-light-gray">Cor</h2>
-                <ProductOptions options={["#6FEEFF", "#FF6969", "#5E5E5E", "#6D70B7"]} shape="circle" type="color" onChange={setColor} />
+                <ProductOptions
+                  options={product.colors.map((c) => c.hex)}
+                  shape="circle"
+                  type="color"
+                  onChange={setColor}
+                />
+                <p className="mt-2 text-xs text-light-gray">
+                  {product.colors.map((c) => c.name).join(" · ")}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {product.tags.map((t) => (
+                  <Link
+                    key={t}
+                    to="/products"
+                    search={{ tag: t }}
+                    className="rounded-full border border-light-gray-2 px-3 py-1 text-xs font-semibold text-dark-gray-3 transition hover:border-primary hover:text-primary"
+                  >
+                    #{t}
+                  </Link>
+                ))}
               </div>
             </BuyBox>
           </div>
         </div>
-        <Section title="Produtos recomendados" titleAlign="left" link={{ text: "Ver todos", href: "/products" }} className="mt-20">
+        <Section title="Você também vai gostar" titleAlign="left" link={{ text: "Ver todos", href: "/products" }} className="mt-20">
           <ProductListing products={related} />
         </Section>
       </div>

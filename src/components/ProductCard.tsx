@@ -8,9 +8,11 @@ export interface ProductCardProps {
   price: number;
   priceDiscount?: number | undefined;
   category?: string | undefined;
+  badge?: string | undefined;
+  gender?: string | undefined;
 }
 
-export function ProductCard({ id, name, image, price, priceDiscount, category }: ProductCardProps) {
+export function ProductCard({ id, name, image, price, priceDiscount, category, badge, gender }: ProductCardProps) {
   const discount = priceDiscount ? Math.round((1 - priceDiscount / price) * 100) : 0;
   const body = (
     <>
@@ -20,14 +22,19 @@ export function ProductCard({ id, name, image, price, priceDiscount, category }:
             {discount}% OFF
           </span>
         )}
+        {badge && (
+          <span className="absolute top-3 right-3 z-10 rounded-full bg-dark-gray px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-primary-foreground uppercase">
+            {badge}
+          </span>
+        )}
 
-        {/* sombra no chão que respira junto com o tênis */}
+        {/* sombra no chão que respira junto com a peça */}
         <span
           aria-hidden
           className="shoe-shadow pointer-events-none absolute bottom-6 left-1/2 h-3 w-1/2 rounded-full"
         />
 
-        {/* palco: inclina e cresce no hover; dentro dele o tênis flutua e gira */}
+        {/* palco: inclina e cresce no hover; dentro dele a peça flutua e gira */}
         <div className="shoe-stage relative flex h-full w-full items-center justify-center">
           <img
             src={image}
@@ -45,7 +52,11 @@ export function ProductCard({ id, name, image, price, priceDiscount, category }:
           Ver produto
         </span>
       </div>
-      {category && <p className="mt-3 text-xs font-bold text-light-gray">{category}</p>}
+      {(category || gender) && (
+        <p className="mt-3 text-xs font-bold text-light-gray">
+          {[category, gender].filter(Boolean).join(" · ")}
+        </p>
+      )}
       <h3 className="mt-1 text-base text-dark-gray-2 transition-colors duration-300 group-hover:text-primary lg:text-2xl">
         {name}
       </h3>

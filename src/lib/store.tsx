@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { effectivePrice, getProduct } from "@/data/products";
+import { storeConfig } from "@/lib/site";
 
 export interface Customer {
   name: string;
@@ -68,7 +69,8 @@ const fallbackStore: StoreValue = {
   checkout: async () => false,
 };
 
-const KEY = "loja-mikael-maia";
+// Chave de persistência por loja (tenant): cada cliente do SaaS tem seu próprio espaço.
+const KEY = storeConfig.tenantId;
 
 interface Saved {
   user: Customer | null;

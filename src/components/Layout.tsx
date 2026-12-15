@@ -1,8 +1,22 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, type CSSProperties, type ReactNode } from "react";
 import { useLocation } from "@tanstack/react-router";
 import { Header } from "./Header";
 import { PromoBar } from "./PromoBar";
 import { Footer } from "./Footer";
+import { storeConfig } from "@/lib/site";
+
+/**
+ * Tema white-label: as cores da loja vêm de src/lib/site.ts e são aplicadas
+ * como variáveis CSS, então qualquer cliente do SaaS muda a paleta inteira
+ * editando um único arquivo.
+ */
+const themeVars = {
+  "--primary": storeConfig.theme.primary,
+  "--tertiary": storeConfig.theme.primaryDeep,
+  "--gradient-rubi": `linear-gradient(135deg, ${storeConfig.theme.primaryDeep} 0%, ${storeConfig.theme.primary} 100%)`,
+  "--gradient-rubi-deep": `linear-gradient(135deg, ${storeConfig.theme.primaryDeep} 0%, ${storeConfig.theme.primary} 100%)`,
+  "--ring": storeConfig.theme.primary,
+} as unknown as CSSProperties;
 
 export function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
@@ -19,7 +33,7 @@ export function Layout({ children }: { children: ReactNode }) {
     return () => io.disconnect();
   }, [pathname]);
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col" style={themeVars}>
       <PromoBar />
       <Header />
       <main className="flex-1 bg-surface">{children}</main>
